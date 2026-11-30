@@ -38,123 +38,297 @@ HAVING condition;
 
 **Question 1**
 --
--- Paste Question 1 here
+-- How many patients have insurance coverage valid in each year?
+
+Sample table:Insurance Table
+
+name               type
+-----------------  ----------
+InsuranceID        INTEGER
+PatientID          INTEGER
+InsuranceCompany   TEXT
+PolicyNumber       TEXT
+PolicyHolder       TEXT
+ValidityPeriod     TEXT
+For example:
+
+Result
+ValidityYear  TotalPatients
+------------  -------------
+2024          3
+2025          1
+2027          4
+2031          2
 
 ```sql
--- Paste your SQL code below for Question 1
+-- SELECT 
+    SUBSTR(ValidityPeriod, 1, 4) AS ValidityYear,
+    COUNT(DISTINCT PatientID) AS TotalPatients
+FROM Insurance
+GROUP BY ValidityYear
+ORDER BY ValidityYear;
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="488" height="237" alt="image" src="https://github.com/user-attachments/assets/27016d8d-e8dd-40e7-aa99-45e42f550486" />
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+--How many patients have expired insurance coverage for each insurance company?
+
+Sample table:Insurance Table
+
+
+
+For example:
+
+Result
+InsuranceCompany  TotalExpiredPatients
+----------------  --------------------
+ABC Insurance     1
+DEF Insurance     1
+GHI Insurance     1
+JKL Insurance     1
+MNO Insurance     1
+PQR Insurance     1
+STU Insurance     1
+VWX Insurance     1
+XYZ Insurance     1
+YZA Insurance     1
+
 
 ```sql
--- Paste your SQL code below for Question 2
+SELECT
+    InsuranceCompany,
+    COUNT(DISTINCT PatientID) AS TotalExpiredPatients
+FROM Insurance
+WHERE SUBSTR(ValidityPeriod, 15, 10) < DATE('now')
+GROUP BY InsuranceCompany
+ORDER BY InsuranceCompany;
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="628" height="508" alt="image" src="https://github.com/user-attachments/assets/525a7451-bc85-410a-a2d8-285fa3d5406f" />
 
 **Question 3**
 ---
--- Paste Question 3 here
+What is the average age of doctors in each medical specialty?
+
+Sample table:Doctors Table
+
+
+
+For example:
+
+Result
+Specialty          AvgAge
+-----------------  ----------
+Endocrinology      44.0
+Gastroenterology   39.0
+Neurology          41.0
+Obstetrics         53.0
+Pediatrics         48.0
+Urology            44.0
+
 
 ```sql
--- Paste your SQL code below for Question 3
+--SELECT
+    Specialty,
+    ROUND(AVG(strftime('%Y', 'now') - strftime('%Y', DateofBirth)), 1) AS AvgAge
+FROM Doctors
+GROUP BY Specialty
+ORDER BY Specialty;
 ```
 
 **Output:**
-
-![Output3](output.png)
+<img width="295" height="201" alt="image" src="https://github.com/user-attachments/assets/d125024f-8908-4aa8-9188-7dccc5eb1b4e" />
 
 **Question 4**
 ---
--- Paste Question 4 here
+Write a SQL query to find how many employees have an income greater than 50K?
+
+Table: employee
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+age         INTEGER
+city        TEXT
+income      INTEGER
+For example:
 
 ```sql
--- Paste your SQL code below for Question 4
+SELECT COUNT(*) AS employees_count
+FROM employee
+WHERE income > 50000;
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="330" height="200" alt="image" src="https://github.com/user-attachments/assets/5f3c7d23-0216-412f-ae07-b75f824d8c33" />
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+-Write a SQL query to find the average length of names for people living in Chennai?
+
+Table: customer
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT   
+city        TEXT
+email       TEXT
+phone       INTEGER
+For example:
+
+Result
+avg_name_length
+---------------
+10.0
 
 ```sql
--- Paste your SQL code below for Question 5
+SELECT
+    AVG(LENGTH(name)) AS avg_name_length
+FROM customer
+WHERE city = 'Chennai';
 ```
 
 **Output:**
 
-![Output5](output.png)
+!<img width="315" height="173" alt="image" src="https://github.com/user-attachments/assets/9fc317ae-41af-475a-a524-1d0f4d682c06" />
 
 **Question 6**
 ---
--- Paste Question 6 here
+-- Write a SQL query to find  how many employees work in California?
+
+Table: employee
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+age         INTEGER
+city        TEXT
+income      INTEGER
+ 
 
 ```sql
--- Paste your SQL code below for Question 6
+-- SELECT COUNT(*) AS employees_in_california
+FROM employee
+WHERE city = 'California';
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="387" height="175" alt="image" src="https://github.com/user-attachments/assets/b8de9cb3-b9cb-4492-b439-a67bcc9f295f" />
+
 
 **Question 7**
 ---
--- Paste Question 7 here
+Write a SQL query to Calculate the average income of the employees with names starting with 'A': 
 
+Table: employee
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+age         INTEGER
+city        TEXT
+income      INTEGER
+For example:
+
+Result
+avg_income
+----------
+5000000.0
 ```sql
--- Paste your SQL code below for Question 7
+SELECT AVG(income) AS avg_income
+FROM employee
+WHERE name LIKE 'A%';
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="253" height="177" alt="image" src="https://github.com/user-attachments/assets/e5ecd78a-5505-460c-9f2d-ba22b9558de4" />
 
-**Question 8**
----
--- Paste Question 8 here
-
-```sql
--- Paste your SQL code below for Question 8
-```
-
-**Output:**
-
-![Output8](output.png)
 
 **Question 9**
 ---
--- Paste Question 9 here
+-- Write the SQL query that performs grouping by age groups and displays the maximum salary for each group, excluding groups where the maximum salary is not greater than 8000. 
+
+Note: Calculate the age group as multiples of 5.
+
+Eg., 20,22,23 comes in age group 20. 
+
+25,27,29 comes in age group 25.
+
+Sample table: customer1
+
+
+
+For example:
+
+Result
+age_group   MAX(salary)
+----------  -----------
+20          10000
+25          8500
+
 
 ```sql
--- Paste your SQL code below for Question 9
+SELECT
+    (age / 5) * 5 AS age_group,
+    MAX(salary) AS "MAX(salary)"
+FROM customer1
+GROUP BY age_group
+HAVING MAX(salary) > 8000
+ORDER BY age_group;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="400" height="210" alt="image" src="https://github.com/user-attachments/assets/c50e282d-941c-4f11-93b7-a1d375224539" />
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+Write the SQL query that achieves the grouping of data by occupation, calculates the average work hours for each occupation, and includes only those occupations where the average work hour falls between 10 and 12.
+
+Sample table: employee1
+
+
+
+For example:
+
+Result
+occupation  AVG(workhour)
+----------  -------------
+Business    10.0
+Engineer    12.0
+
 
 ```sql
--- Paste your SQL code below for Question 10
+SELECT
+    occupation,
+    AVG(workhour) AS "AVG(workhour)"
+FROM employee1
+GROUP BY occupation
+HAVING AVG(workhour) BETWEEN 10 AND 12
+ORDER BY occupation;
 ```
+
+<img width="411" height="227" alt="image" src="https://github.com/user-attachments/assets/bdd449e7-37cc-4bee-ad60-c508efee8eec" />
 
 **Output:**
 
-![Output10](output.png)
+
 
 
 ## RESULT
